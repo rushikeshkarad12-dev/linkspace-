@@ -38,12 +38,8 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.
 # Enable Apache mod_rewrite
 RUN a2enmod rewrite
 
-# Copy the start script and make it executable
-COPY start.sh /usr/local/bin/start.sh
-RUN chmod +x /usr/local/bin/start.sh
-
 # Expose port 80
 EXPOSE 80
 
-# The ONLY CMD instruction
-CMD ["/usr/local/bin/start.sh"]
+# 🚨 The Fix: Run the command directly inside Docker
+CMD ["sh", "-c", "php artisan migrate --force && apache2-foreground"]
