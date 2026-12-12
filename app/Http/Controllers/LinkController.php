@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Link;
 use App\Http\Requests\StoreLinkRequest;
 use App\Http\Requests\UpdateLinkRequest;
 use App\Http\Resources\LinkResource;
+use App\Models\Link;
 use Inertia\Inertia;
 
 class LinkController extends Controller
@@ -14,7 +14,7 @@ class LinkController extends Controller
     {
         return Inertia::render('Dashboard', [
             'links' => (LinkResource::collection(auth()->user()->links()->latest()->get()))->resolve(),
-            'username' => auth()->user()->username
+            'username' => auth()->user()->username,
         ]);
     }
 
@@ -25,6 +25,7 @@ class LinkController extends Controller
         }
 
         $request->user()->links()->create($request->validated());
+
         return redirect()->back();
     }
 
@@ -32,6 +33,7 @@ class LinkController extends Controller
     {
         $this->authorize('update', $link);
         $link->update($request->validated());
+
         return redirect()->back();
     }
 
@@ -39,6 +41,7 @@ class LinkController extends Controller
     {
         $this->authorize('delete', $link);
         $link->delete();
+
         return redirect()->back();
     }
 }

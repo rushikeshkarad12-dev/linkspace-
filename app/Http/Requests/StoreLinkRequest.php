@@ -26,7 +26,7 @@ class StoreLinkRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'url' => 'required|url:http,https',
-            'username' => ['nullable','string','alpha_dash','max:30',Rule::unique('users','username')->ignore($this->user()->id)]
+            'username' => ['nullable', 'string', 'alpha_dash', 'max:30', Rule::unique('users', 'username')->ignore($this->user()->id)],
         ];
     }
 }
