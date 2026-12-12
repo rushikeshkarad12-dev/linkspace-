@@ -1,8 +1,10 @@
 # 🔗 LinkSpace - Public Profile Directory
 
-<img width="1906" height="1007" alt="image" src="https://github.com/user-attachments/assets/3055e802-737f-40ca-bc44-48d5f2d948ad" />
+<img width="1892" height="962" alt="image" src="https://github.com/user-attachments/assets/a14c229e-ef0a-4e4a-8a65-99b595a77ace" />
 
-<img width="1917" height="1022" alt="image" src="https://github.com/user-attachments/assets/6747519e-2e0b-4586-96bc-3dd343861b29" />
+<img width="1917" height="965" alt="image" src="https://github.com/user-attachments/assets/d9e839f1-f6ee-4446-a499-2395bc38d215" />
+
+
 
 LinkSpace is a full-stack "Linktree" clone built with Laravel 13, Vue 3, and TypeScript. It allows users to create a personalized public profile page (`/u/username`) to showcase all their social and professional links in one place.
 
