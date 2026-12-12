@@ -6,7 +6,7 @@ RUN apt-get update && apt-get install -y \
     libpq-dev libicu-dev libzip-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# 🚨 FIX: Install modern Node.js 22 (which comes with a newer npm)
+# Install modern Node.js 22
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs
 
@@ -38,8 +38,12 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.
 # Enable Apache mod_rewrite
 RUN a2enmod rewrite
 
+# Copy the start script and make it executable
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
+
 # Expose port 80
 EXPOSE 80
 
-# Start Apache
-CMD ["apache2-foreground"]
+# The ONLY CMD instruction
+CMD ["/usr/local/bin/start.sh"]
