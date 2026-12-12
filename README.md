@@ -4,8 +4,6 @@
 
 <img width="1917" height="965" alt="image" src="https://github.com/user-attachments/assets/d9e839f1-f6ee-4446-a499-2395bc38d215" />
 
-
-
 LinkSpace is a full-stack "Linktree" clone built with Laravel 13, Vue 3, and TypeScript. It allows users to create a personalized public profile page (`/u/username`) to showcase all their social and professional links in one place.
 
 ## 🚀 Key Technical Features
