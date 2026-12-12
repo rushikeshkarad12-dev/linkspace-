@@ -38,8 +38,11 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.
 # Enable Apache mod_rewrite
 RUN a2enmod rewrite
 
-# Expose port 80
+# Copy entrypoint script and make it executable
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 EXPOSE 80
 
-# 🚨 The Fix: Run the command directly inside Docker
-CMD ["sh", "-c", "php artisan migrate --force && apache2-foreground"]
+# Use the entrypoint script
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
