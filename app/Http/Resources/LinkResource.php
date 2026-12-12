@@ -2,11 +2,12 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Link;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Link
+ * @mixin Link
  */
 class LinkResource extends JsonResource
 {
