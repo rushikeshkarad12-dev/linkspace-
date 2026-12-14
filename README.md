@@ -1,6 +1,5 @@
 # 🔗 LinkSpace - Public Profile Directory
 
-"C:\Users\Hp\OneDrive\Videos\Screen Recordings\Screen Recording 2026-12-14 225905.mp4"
 
 <img width="1892" height="962" alt="image" src="https://github.com/user-attachments/assets/a14c229e-ef0a-4e4a-8a65-99b595a77ace" />
 
